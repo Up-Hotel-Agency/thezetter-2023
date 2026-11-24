@@ -12,9 +12,11 @@
     box-shadow: 4px 8px 24px rgba(0, 10, 44, 0.075);
     border-radius: 2px;
     padding: 2rem;
+    width: 49rem !important;
+    max-width: none;
    // width: auto !important; //Force auto width on calendar so it doesn't crop out columns
-    right: 45% !important;
-    top: 35% !important;
+    // right: 45% !important;
+    // top: 35% !important;
 
     &.arrowTop::after {
         border-bottom-color: var(--color-background-alt);
@@ -22,6 +24,7 @@
 
     &.multiMonth {
         padding: 1.5rem;
+        width: 48rem !important;
     }
 
     //Spacing between months

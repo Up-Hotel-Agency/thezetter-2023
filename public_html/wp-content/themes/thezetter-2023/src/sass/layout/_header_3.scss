@@ -152,6 +152,7 @@ section:last-of-type {
         justify-content: center;
         align-items: center;
         height: 0;
+        max-height: 0;
         overflow: hidden;
         opacity: 0;
         visibility: hidden;
@@ -173,7 +174,9 @@ section:last-of-type {
         &.active {
             opacity: 1;
             height: auto;
+            max-height: 900rem;
             visibility: visible;
+            @extend %transition;
         }
 
         a {
@@ -266,11 +269,8 @@ body:has(#wpadminbar) header {
         }
     }
 }
-
-.header-left {
-    padding-left: 3.125rem;
-    height: 4rem;
-
+.header-center{
+    flex: 1;
     .logo {
         height: 2.8125rem;
         padding: unset;
@@ -314,6 +314,15 @@ body:has(#wpadminbar) header {
             }
         }
     }
+}
+.header-left {
+    padding-left: 3.125rem;
+    height: 4rem;
+    flex: 1;
+    .nav-toggle{
+        margin: 0;
+    }
+    
 
     @media only screen and (max-width: 850px) {
         padding-left: 1rem;
@@ -321,6 +330,8 @@ body:has(#wpadminbar) header {
 }
 
 .header-right {
+    flex: 1;
+    justify-content: end;
     a {
         letter-spacing: 0.15em;
     }
@@ -373,7 +384,7 @@ body:has(#wpadminbar) header {
         padding: 0.5rem 2.375rem !important;
         border-radius: 10px;
         @include color(background, 'buttons');
-        margin-left: 1.25rem;
+        margin-left: 0;
         height: auto !important;
 
         &:hover {
@@ -391,13 +402,13 @@ body:has(#wpadminbar) header {
         padding-right: 1rem;
     }
 
-    @include breakpoint(M) {
-        padding-right: 0;
-    }
+    // @include breakpoint(M) {
+    //     padding-right: 0;
+    // }
 
-    @include breakpoint(XS) {
-        padding-right: 0;
-    }
+    // @include breakpoint(XS) {
+    //     padding-right: 0;
+    // }
 
     >ul {
         margin-right: 1rem;
@@ -588,8 +599,9 @@ body:has(#wpadminbar) header {
 
         .sub-menu {
             position: fixed;
-            right: 23.87rem;
-            height: calc(100vh - var(--header-height));
+            right: 0;
+            height: 0;
+            max-height: 0;
             top: var(--header-height);
             display: flex;
             flex-direction: column;
@@ -605,6 +617,9 @@ body:has(#wpadminbar) header {
                 @extend %transition;
                 opacity: 1;
                 visibility: visible;
+                height: auto;
+                max-height: 900rem;
+                min-height: 100%;
             }
 
             li {
@@ -837,7 +852,7 @@ body:has(#wpadminbar) header {
 
         .sub-menu {
             position: fixed;
-            right: 23.87rem;
+            right: 0;
             height: 0;
             max-height: 0;
             top: var(--header-height);

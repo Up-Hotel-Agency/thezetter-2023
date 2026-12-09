@@ -121,7 +121,15 @@ jQuery(function($){
         $("[data-aos^=fade][data-aos^=fade]").css("pointer-events", "auto");
         // $("head").append('<link rel="stylesheet" type="text/css" href="/wp-content/themes/thezetter-2023/assets/css/ie-gte10.css" />');
     } else {
-        AOS.init();
+        // AOS.init();
+
+        // Remove AOS delay
+        AOS.init({
+            offset: 50,
+            duration: 300,
+            easing: 'ease',
+            once: true
+        });
     }
 
     // $('p:empty').remove(); // Hack to remove WP generated empty p tags
@@ -245,73 +253,6 @@ jQuery(function($){
         $('.js-booking-toggle').toggleClass('menu-open');
     });
 
-    /*
-        Nav for header 2
-    */
-    function header2() {
-        if( $('.nav-wrap').length ) {
-            if ($(window).width() > 768) {
-
-                // nav main show children
-                $(".menu-item-has-children").hover(function() {
-                    $(this).find('.sub-menu').addClass('active');
-                },
-                function() {
-                    $(this).find('.sub-menu').removeClass('active');
-                });
-
-                $(".nav-overlay").click(function() {
-                    if ($('.nav-overlay').hasClass("menu-open")) {
-                        $(".nav-overlay").removeClass("menu-open");
-                        $(".nav-wrap").removeClass("menu-open");
-                        $("body").removeClass("menu-open");
-                        $('.js-nav-toggle').removeClass('active');
-                    }
-                });
-
-            } else {
-
-                $(".menu-item-has-children > a").click(function(e) {
-                    e.preventDefault();
-                });
-                
-                $('.menu-item-has-children').click(function() {
-                    var navSubitemText = $(this).find('a').html();
-                    var navSubitemURL = $(this).find('a').attr('href');
-
-                    $(".js-sub-item").html(navSubitemText);
-                    $(".js-sub-item").attr("href", navSubitemURL);
-
-                    $(this).find('.sub-menu').addClass('active');
-                    $('.js-nav-back').addClass('active');
-                    $('.js-nav-subitem').addClass('active');
-                    $('.js-nav-toggle').addClass('subnav-open');
-                });
-
-                $('.js-nav-back').click(function(e) {
-                    e.preventDefault();
-                    $(this).removeClass('active');
-                    $('.sub-menu').removeClass('active');
-                    $('.js-nav-subitem').removeClass('active');
-                    $('.js-nav-toggle').removeClass('subnav-open');
-                });
-
-                $('.js-nav-toggle').click(function(e) {
-                    // always reset the subnav when opening / closing the nav
-                    $('.nav-wrap .js-nav-subitem').removeClass('active');
-                    $('.nav-wrap .nav-back').removeClass('active');
-                    $('.nav-wrap .sub-menu').removeClass('active');
-                    $('.js-nav-toggle').removeClass('subnav-open');
-                });
-                
-            };
-        }
-    }
-    header2();
-
-    $(window).resize(function() {
-        header2();
-    });
 
     /*
         Footer 2 mobile menu toggles
@@ -331,11 +272,11 @@ jQuery(function($){
             if ($(window).width() > 768) {
 
                 // nav main show children
-                $(".menu-item-has-children").hover(function() {
-                    $(this).find('.sub-menu').addClass('active');
-                },
-                function() {
-                    $(this).find('.sub-menu').removeClass('active');
+                    console.log('test');
+                $(".menu-item-has-children").click(function() {
+                    console.log('test1');
+                    $(this).find('.sub-menu').toggleClass('active');
+                    console.log('test2');
                 });
 
             } else {

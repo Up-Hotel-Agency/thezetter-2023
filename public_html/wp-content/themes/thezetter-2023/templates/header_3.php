@@ -1,9 +1,11 @@
 <header class="header flex justify-between items-center theme--default js-header-switch-theme">
 	<div class="header-left flex items-center">
-		<?php $main_site_url = get_site_url( get_main_site_id() ); ?>
-		<?php if( get_current_blog_id() == 3 ): ?>
-			<?php $main_site_url = home_url();?>
-		<?php endif; ?>
+		<a href="#" title="Toggle menu" class="nav-toggle js-nav-toggle flex items-center justify-center"><div class="menu-icon"><span></span><span></span><span></span></div></a>
+	</div>
+	<div class="header-center">
+		
+		
+		<?php $main_site_url = home_url();?>
 		<a title="<?php echo get_bloginfo( 'name' ); ?>" class="logo flex justify-center items-center" href="<?php echo $main_site_url; ?>">
 			<?php 
 			if(!get_field('not_zetter', 'options')): 
@@ -23,29 +25,10 @@
 		</a>
 	</div>
 	<div class="header-right flex items-center">
-		<?php $margin = 'margin-right';?>
-		<?php if(!get_field('is_group', 'options') && !get_field('not_zetter', 'options')): ?>
-			<?php $margin = 'none';?>
-		<?php endif ;?>
-		<?php switch_to_blog(1); ?>
-			<?php wp_nav_menu( array( 'theme_location' => 'Location Menu' , 'container' => false, 'menu_class' => 'list-reset hide-mobile ' . $margin ) ); ?>
-		<?php restore_current_blog(); ?>
-		<?php wp_nav_menu( array( 'theme_location' => 'Main Menu' , 'container' => false, 'menu_class' => 'list-reset hide-mobile ' . $margin ) ); ?>
-		<?php 
-			if(!get_field('is_group', 'options') && !get_field('not_zetter', 'options')):
-			?>
-			<?php switch_to_blog(1); ?>
-				<?php wp_nav_menu( array( 'theme_location' => 'General Menu' , 'container' => false, 'menu_class' => 'list-reset hide-mobile' ) ); ?>
-			<?php restore_current_blog(); ?>
-			
-			<?php 
-			endif;
-		?>
 		<?php block_buttons(get_field('header_button_field', 'options'), [
 			'class' => 'button no-margin button-header',
 			'type'  => 'primary'
 		]); ?>
-		<a href="#" title="Toggle menu" class="hidden nav-toggle js-nav-toggle l:flex items-center justify-center"><div class="menu-icon"><span></span><span></span><span></span></div></a>
 	</div>
 	<div class="overlay overlay-menu">
 		<div class="overlay-menu-top">
@@ -96,9 +79,6 @@
 					<?php if(get_field('side_menu_logo', 'options')): ?>
 						<?php echo file_get_contents( get_field('side_menu_logo', 'options') ); ?>
 					<?php endif; ?>
-				</div>
-				<div class="close-overlay-menu">
-					<div class="close open-menu">Close</div>
 				</div>
 			</div>
 		</div>

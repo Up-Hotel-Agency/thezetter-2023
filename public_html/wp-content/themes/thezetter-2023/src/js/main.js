@@ -666,6 +666,7 @@ function slick_load(){
     //Media JS Function for sliders
     $(".js-image-carousel").each(function(){
         $(this).not('.slick-initialized').slick({
+            slide: 'img',
             arrows: false,
             infinite: true,
             adaptiveHeight: false,

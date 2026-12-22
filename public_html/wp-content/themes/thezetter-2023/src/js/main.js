@@ -272,11 +272,10 @@ jQuery(function($){
             if ($(window).width() > 768) {
 
                 // nav main show children
+                $(".menu-item-has-children > a").click(function(e) {
+                    e.preventDefault();
                     console.log('test');
-                $(".menu-item-has-children").click(function() {
-                    console.log('test1');
-                    $(this).find('.sub-menu').toggleClass('active');
-                    console.log('test2');
+                    $(this).parent('.menu-item-has-children').find('.sub-menu').toggleClass('active');
                 });
 
             } else {

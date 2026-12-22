@@ -19,7 +19,14 @@
                     <p class="mb-4 size-s" data-aos="fade-up" data-aos-delay="150">
                         <?php echo get_the_date(); ?>
                     </p>
-                    <div class="buttons no-margin" data-aos="fade-up" data-aos-delay="200">
+                    <p class="mb-4 size-m" data-aos="fade-up" data-aos-delay="200">
+                        <?php
+                            $content = get_the_content();
+                            $content = wp_strip_all_tags( $content );
+                            echo wp_trim_words( $content, 30, '...' );
+                        ?>
+                    </p>
+                    <div class="buttons no-margin" data-aos="fade-up" data-aos-delay="250">
                         <a class="button secondary" href="<?php the_permalink(); ?>">
                             Read more
                         </a>

@@ -95,36 +95,37 @@ function ajax_load_more() {
             <?php endif;
             if( get_blog_listing() == 'blog_2' ): ?>
 
-            <div class="post-item mb-12 third xs:flex xs:items-center" data-aos="fade-up">
+            <div class="post-item mb-12 two xs:flex xs:items-center" data-aos="fade-up">
                 <a href="<?php the_permalink(); ?>" class="post-item-img mb-6">
                     <?php if(get_blog_listing() == "blog_1"): ?>
                         <?php echo img_sizes(get_post_thumbnail_id(), ['default' => 'img_800', 'lazy_load' => true]); ?>
                     <?php else: ?>
                         <?php block_media( get_field('featured_image__video'), [
                             'img_sizes' => array('default' => 'img_1367', 'page_area' => 100, 'mobile_page_area' => 100),
-                            'default_aspect' => '4/3',
-                            'video_aspect' => '4/3',
+                            'default_aspect' => '16/9',
+                            'video_aspect' => '16/9',
                             'slick_dots' => false,
-                            'dynamic_mobile' => false,
-                            'ajax' => true
+                            'dynamic_mobile' => false
                         ]); ?>
                     <?php endif; ?>
                 </a>
                 <div class="post-item-content">
-                    <p class="overline mb-1 xs:hidden"><?php
-                        $categories = get_the_category();
-                        $output = '';
-                        if ($categories) {
-                            foreach ($categories as $category) {
-                                $output .= '<a href="' . get_category_link($category->term_id) . '" class="cat-link">' . $category->cat_name . '</a>';
-                            }
-                            echo trim($output);
-                        }
-                    ?></p>
-                    <h3 class="mb-1 xs:size-m"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
-                    <p class="no-margin xs:size-xs">
+                    <h4 class="mb-4" data-aos="fade-up" data-aos-delay="100"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h4>
+                    <p class="mb-4 size-s" data-aos="fade-up" data-aos-delay="150">
                         <?php echo get_the_date(); ?>
                     </p>
+                    <p class="mb-4 size-m" data-aos="fade-up" data-aos-delay="200">
+                        <?php
+                            $content = get_the_content();
+                            $content = wp_strip_all_tags( $content );
+                            echo wp_trim_words( $content, 30, '...' );
+                        ?>
+                    </p>
+                    <div class="buttons no-margin" data-aos="fade-up" data-aos-delay="250">
+                        <a class="button secondary" href="<?php the_permalink(); ?>">
+                            Read more
+                        </a>
+                    </div>
                 </div>
             </div>
 
